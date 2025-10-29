@@ -1,0 +1,38 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+
+</head>
+<body>
+
+    <header>
+        <h1>Регистрация</h1>
+    </header>
+
+
+<div class="container">
+    <form method="POST">
+        <table class="form-table">
+            <tr>
+                <td>{% csrf_token %}</td>
+            </tr>
+            <tr>
+                <td>{{ form.as_p }} </td>
+            </tr>
+        </table>
+        <div class="form-actions">
+            <button type="submit" class="btn-secondary">Зарегистрироваться</button>
+            <button>
+                <a href="{% url 'login' %}" class="btn-secondary">Уже есть аккаунт? Войти</a>
+            </button>
+        </div>
+</form>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Клубы студентов</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+<div class="container">
+    {% if students %}
+        <h2>Список студентов и их клубов</h2>
+        {% for student in students %}
+            <div class="student-block">
+                <p><strong>{{ student.first_name }} {{ student.last_name }}</strong></p>
+                <p>Группа: {{ student.group.name }}</p>
+                <p>Состоит в клубах:</p>
+                {% if student.clubs.all %}
+                    <ul>
+                        {% for club in student.clubs.all %}
+                            <li>{{ club.name }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Не состоит ни в одном клубе</p>
+                {% endif %}
+                <hr>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">Нет данных о студентах</div>
+    {% endif %}
+</div>
+</body>
+</html>
